@@ -29,7 +29,7 @@ cover: https://cdn.dusays.com/shuoshuo-0.webp
     var memo = {
         host: 'https://s.dusays.com/',     // Memos 网址，末尾带 /
         limit: '1',                        // 每页条数，默认 10
-        creatorId: 'penn',                 // Memos 用户名（v0.31 起 creator 资源名用用户名）
+        creatorId: 'penn',                 // Memos 用户名（creator 资源名 users/{username}，各版本通用）
         domId: '#memos',
         username: 'penn',                  // 前端显示的 ID
         name: 'Teacher Du',                // 前端显示的全名
@@ -42,4 +42,6 @@ cover: https://cdn.dusays.com/shuoshuo-0.webp
 <script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/view-image.min.js"></script>
 <script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/APlayer.min.js"></script>
 <script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/Meting.min.js"></script>
-<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/main.js"></script>
+<!-- memos.js：适配 Memos 26.10+ 新版 API（/api/v1 → /api、filter 需 parent == null、
+     总条数接口 /api/users/{username}/stats），本地托管，penndu@21.0.0 的 main.js 已失效 -->
+<script type="text/javascript" src="/js/memos.js"></script>
