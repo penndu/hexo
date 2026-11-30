@@ -18,9 +18,9 @@ rightbar:
 cover: https://cdn.dusays.com/shuoshuo-0.webp
 ---
 
-<link href="https://jsd.dusays.com/npm/penndu@21.0.0/memos/css/style.css" rel="stylesheet" type="text/css">
-<link href="https://jsd.dusays.com/npm/penndu@21.0.0/memos/css/APlayer.min.css" rel="stylesheet" type="text/css">
-<link href="https://jsd.dusays.com/npm/penndu@21.0.0/memos/css/highlight.github.min.css" rel="stylesheet" type="text/css">
+<link href="https://jsd.dusays.com/npm/penndu@21.1.0/memos/css/style.css" rel="stylesheet" type="text/css">
+<link href="https://jsd.dusays.com/npm/penndu@21.1.0/memos/css/APlayer.min.css" rel="stylesheet" type="text/css">
+<link href="https://jsd.dusays.com/npm/penndu@21.1.0/memos/css/highlight.github.min.css" rel="stylesheet" type="text/css">
 <section id="main" class="container">
     <div class="total">总计 <span id="total">0</span> 条说说</div>
     <div id="memos" class="memos"></div>
@@ -38,10 +38,8 @@ cover: https://cdn.dusays.com/shuoshuo-0.webp
         doubanAPI: ''                      // 豆瓣 API，不填则只显示 URL
     }
 </script>
-<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/marked.umd.min.js?v=14.0.0"></script>
-<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/view-image.min.js"></script>
-<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/APlayer.min.js"></script>
-<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.0.0/memos/js/Meting.min.js"></script>
-<!-- memos.js：适配 Memos 26.10+ 新版 API（/api/v1 → /api、filter 需 parent == null、
-     总条数接口 /api/users/{username}/stats），本地托管，penndu@21.0.0 的 main.js 已失效 -->
-<script type="text/javascript" src="/js/memos.js"></script>
+<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.1.0/memos/js/marked.umd.min.js?v=14.0.0"></script>
+<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.1.0/memos/js/view-image.min.js"></script>
+<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.1.0/memos/js/APlayer.min.js"></script>
+<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.1.0/memos/js/Meting.min.js"></script>
+<script type="text/javascript" src="https://jsd.dusays.com/npm/penndu@21.1.0/memos/js/memos.js"></script>
