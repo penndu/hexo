@@ -205,7 +205,6 @@ profiles:
         - timeline
   error:
     path: /404.html
-    image: https://jsd.dusays.com/npm/dusays/404.svg
     active_menu: post
     comments:
       enabled: false
@@ -453,10 +452,7 @@ services:
     raw_url: https://raw.githubusercontent.com
     gist_url: https://gist.github.com
 
-fallbacks:
-  avatar: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg
-  link_card: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/link/8f277b4ee0ecd.svg
-  cover: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg
+# 占位资源改用主题内置默认值（themes/stellar/source/img），见主题 PR penndu/hexo-theme-stellar#24
 
 canonical:
   # 主域名。设为非 null 后，全站（首页/文章/归档/分类/标签/about/friends）

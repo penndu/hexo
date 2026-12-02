@@ -37,7 +37,7 @@ x-set-bg-colors($scheme)
   --bg-a100: x-hsla($hue, $sat, $light, 1)
 
 // 设置文本及相关色
-x-set-text-colors($scheme, $p0 = 1, $p1 = 0.8, $p2 = 0.7, $p3 = 0.5, $p4 = 0.4)
+x-set-text-colors($scheme, $p0 = 1, $p1 = 0.8, $p2 = 0.7, $p3 = 0.55, $p4 = 0.45)
   $hue = $c-base-hue
   $sat = 0%
   $light = $scheme == 'dark' ? 100% : 0%
@@ -58,7 +58,7 @@ x-set-text-colors($scheme, $p0 = 1, $p1 = 0.8, $p2 = 0.7, $p3 = 0.5, $p4 = 0.4)
 
   $sat = $scheme == 'dark' ? 24% : 50%
   $light = $scheme == 'dark' ? 72% : 12%
-  $alpha = $scheme == 'dark' ? 0.08 : 0.04
+  $alpha = $scheme == 'dark' ? 0.12 : 0.06
   --block: x-hsla($hue, $sat, $light, $alpha)
   --block-border: x-hsla($hue, $sat, $light, $alpha * 1.5)
 

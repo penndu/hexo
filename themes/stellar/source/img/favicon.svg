@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Stellar 默认 favicon：四角星（与主题默认头像/占位图同一视觉语言） -->
+  <defs>
+    <linearGradient id="stellar-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd8f7"/>
+      <stop offset=".55" stop-color="#18c5f0"/>
+      <stop offset="1" stop-color="#1b4bd8"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 6 Q73 55 122 64 Q73 73 64 122 Q55 73 6 64 Q55 55 64 6 Z" fill="url(#stellar-grad)"/>
+  <path d="M99 20 Q102 29 111 32 Q102 35 99 44 Q96 35 87 32 Q96 29 99 20 Z" fill="url(#stellar-grad)" opacity=".85"/>
+  <circle cx="63" cy="63" r="5.5" fill="#ffffff" opacity=".92"/>
+</svg>

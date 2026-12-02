@@ -3,17 +3,32 @@ h1,.h1
   font-weight: $fw-700
   @media screen and (max-width: $device-mobile)
     font-size: var(--fsh2)
+// 标题节奏：上间距大于下间距，让标题与下方内容结成一组
 h2,.h2
   font-size: var(--fsh2)
-  margin-top: 1.5em
+  margin-top: 2em
+  margin-bottom: .6em
+  font-weight: $fw-700
 h3,.h3
   font-size: var(--fsh3)
+  margin-top: 1.6em
+  margin-bottom: .5em
+  font-weight: $fw-700
 h4,.h4
   font-size: var(--fsh4)
+  margin-top: 1.4em
+  margin-bottom: .4em
+  font-weight: $fw-600
 h5
   font-size: 'calc(%s + 1px)' % var(--fs-content)
+  margin-top: 1.2em
+  margin-bottom: .4em
+  font-weight: $fw-600
 h6
   font-size: 'calc(%s + 0px)' % var(--fs-content)
+  margin-top: 1.2em
+  margin-bottom: .4em
+  font-weight: $fw-600
 
 // story 文章段落标题（h2）：居中 + 两侧 accent 斜杠装饰
 // 专栏列表页专栏标题（.topic-title）与 story 文章 h2 共用
