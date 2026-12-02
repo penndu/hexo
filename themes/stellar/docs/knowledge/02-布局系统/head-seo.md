@@ -492,7 +492,7 @@ sequenceDiagram
     Head->>Head: preconnect()
     Head->>Head: custom_inject()
     
-    Head->>Head: favicon_tag() / feed_tag()
+    Head->>Head: favicon_tag() / feed_tag()（favicon 未配置时回退主题内置 img/favicon.svg）
     
     Head-->>Layout: Complete <head> HTML
     Layout-->>Hexo: Complete page HTML
@@ -569,3 +569,5 @@ inject:
 构建时设置：`IS_BACKUP=true hexo generate`
 
 **参考源码**：[layout/_partial/head.ejs](../../../layout/_partial/head.ejs)
+
+> AI生成

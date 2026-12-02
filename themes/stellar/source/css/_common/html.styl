@@ -4,13 +4,17 @@
 html
   height: 100%
   width: 100%
-  scrollbar(8px,8px)
+  scrollbar(8px, 8px, var(--text-p4), var(--text-p2))
+  scrollbar-color: var(--text-p4) transparent
+  scrollbar-width: thin
   overflow-y: scroll
   font-family: $ff-body
   font-size: var(--fs-root)
   -webkit-text-size-adjust: 100%
   -ms-text-size-adjust: 100%
   scroll-padding-top: 0
+  @media (prefers-reduced-motion: no-preference)
+    scroll-behavior: smooth
 body
   font-weight: $fw-400
   background: var(--background)
@@ -22,3 +26,12 @@ body
 
 b, strong
   font-weight: $fw-700
+
+// 选区使用主题色淡染，替代浏览器默认的突兀蓝底
+::selection
+  background: var(--theme-a20)
+
+// 内容链接的键盘焦点可见（交互组件已有各自的 focus-visible 样式）
+a:focus-visible
+  outline: 2px solid var(--theme)
+  outline-offset: 2px

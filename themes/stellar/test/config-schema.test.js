@@ -28,7 +28,9 @@ test("Theme config loads complete frozen defaults", () => {
   }
   assert.equal(config.topbar.enabled, false);
   assert.equal(config.rightbar.enabled, true);
-  assert.match(config.profiles.error.image, /^https:\/\//);
+  // 错误页插图默认值只断言“可用的字符串地址”，不冻结具体实现（外链或主题内置路径均可）
+  assert.equal(typeof config.profiles.error.image, "string");
+  assert.notEqual(config.profiles.error.image, "");
   assert.equal(config.profiles.error.comments.enabled, false);
   assert.equal(config.profiles.settings.about.items.length, 2);
   assert.equal(config.topbar.brand.style, undefined);

@@ -4,6 +4,7 @@
 // 由 podcast_player.ejs 渲染，podcast-player.js 驱动交互。
 // ============================================================
 .podcast-player
+  margin-top: 20px
   margin-bottom: 26px
   background: var(--card)
   border: 1px solid var(--theme-border, #e7ebee)
@@ -42,7 +43,7 @@
     min-width: 0
 
   .podcast-title
-    font-weight: 600
+    font-weight: $fw-600
     font-size: 15px
     line-height: 1.4
     color: var(--text)
@@ -145,15 +146,16 @@
     position: absolute
     top: 50%
     transform: translate(-50%, -50%)
-    width: 11px
-    height: 11px
-    border-radius: 50%
-    background: var(--card)
-    border: 2px solid var(--theme)
+    width: 2px
+    height: 12px
+    border-radius: 1px
+    background: var(--theme)
+    opacity: .4
     z-index: 2
     cursor: pointer
     &:hover
-      background: var(--theme)
+      opacity: 1
+      height: 14px
 
   .podcast-times
     display: flex
@@ -193,7 +195,7 @@
 
   .podcast-notes-title
     font-size: 13px
-    font-weight: 600
+    font-weight: $fw-600
     color: var(--text-p2)
     padding: 10px 0 4px
 
@@ -206,7 +208,7 @@
     align-items: center
     gap: 10px
     padding: 8px 8px
-    border-radius: 8px
+    border-radius: $border-button
     cursor: pointer
     &:hover
       background: var(--theme-a10)
@@ -214,7 +216,7 @@
       background: var(--theme-a10)
       .podcast-note-title
         color: var(--theme)
-        font-weight: 600
+        font-weight: $fw-600
 
   .podcast-note-play
     width: 28px
@@ -239,7 +241,7 @@
     font-family: var(--ff-code, Menlo, monospace)
     font-size: 12.5px
     color: var(--theme)
-    font-weight: 600
+    font-weight: $fw-600
     flex-shrink: 0
 
   .podcast-note-title

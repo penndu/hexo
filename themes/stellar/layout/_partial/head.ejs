@@ -258,6 +258,8 @@ function generate_viewport() {
 
   <% if (config.favicon) { %>
     <%- favicon_tag(config.favicon) %>
+  <% } else { %>
+    <link rel="icon" type="image/svg+xml" href="<%- url_for('img/favicon.svg') %>">
   <% } %>
 
   <% if (config.highlight && config.highlight.enable == true && config.highlight.hljs == true) { %>

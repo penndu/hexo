@@ -424,8 +424,8 @@ profiles:
   error:
     # 设置错误页的生成路径。
     path: /404.html
-    # 设置错误页插图地址；null 表示不显示插图。
-    image: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/404/1c830bfcd517d.svg
+    # 设置错误页插图地址；null 表示不显示插图，默认使用主题内置的星辰插图。
+    image: /img/error-404.jpg
     # 配置错误页评论区。
     comments:
       # 控制是否显示错误页评论区。
@@ -1000,14 +1000,14 @@ services:
 # 设置需要预连接的资源 Origin；空数组表示不生成预连接标签。
 preconnect: []
 
-# 配置内容资源缺失时使用的占位资源。
+# 配置内容资源缺失时使用的占位资源；默认值随主题分发，无需外部 CDN。
 fallbacks:
   # 设置头像占位图地址。
-  avatar: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg
+  avatar: /img/avatar-default.jpg
   # 设置链接卡片占位图地址。
-  link_card: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/link/8f277b4ee0ecd.svg
+  link_card: /img/link-card-default.jpg
   # 设置封面占位图地址。
-  cover: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg
+  cover: /img/cover-default.jpg
 
 # -----------------------------------------------------------------------------
 # SEO
