@@ -6,6 +6,8 @@ var dockEnabled = dockConfig.enable === true && Boolean(artalkConfig.server)
 var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 12
 var dockPosts = Number(dockConfig.posts) > 0 ? Math.floor(Number(dockConfig.posts)) : 8
 var dockDuration = Number(dockConfig.duration) > 0 ? Number(dockConfig.duration) : 46
+var dockLink = typeof dockConfig.link_url === 'string' && dockConfig.link_url.length > 0 ? dockConfig.link_url : '/about/'
+var dockLinkText = typeof dockConfig.link_text === 'string' && dockConfig.link_text.length > 0 ? dockConfig.link_text : '去留言板'
 var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_names.filter(Boolean).join('|') : ''
 %>
 <% if (dockEnabled) { %>
@@ -32,7 +34,7 @@ var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_n
     </div>
     <footer class="comment-dock__ft">
       <span class="comment-dock__source" data-role="source">Artalk</span>
-      <a class="comment-dock__write" href="#comments" data-role="write"><span>去评论区</span><span aria-hidden="true">→</span></a>
+      <a class="comment-dock__write" href="<%- url_for(dockLink) %>" data-role="write"><span><%= dockLinkText %></span><span aria-hidden="true">→</span></a>
     </footer>
   </section>
   <button class="comment-dock__fab" type="button" data-action="open" aria-label="展开近期评论">

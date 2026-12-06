@@ -13,7 +13,6 @@
   var badgeEl = root.querySelector('[data-role="badge"]');
   var emptyEl = root.querySelector('[data-role="empty"]');
   var sourceEl = root.querySelector('[data-role="source"]');
-  var writeEl = root.querySelector('[data-role="write"]');
 
   var config = {
     server: (root.getAttribute('data-server') || '').replace(/\/+$/, ''),
@@ -231,7 +230,6 @@
     countEl.textContent = items.length + ' 条';
     badgeEl.textContent = String(items.length);
     sourceEl.textContent = 'Artalk · ' + relativeTime(items[0].date) + '更新';
-    if (!document.getElementById('comments')) writeEl.hidden = true;
     root.classList.add('is-ready');
   }
 

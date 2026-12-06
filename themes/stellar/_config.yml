@@ -776,6 +776,10 @@ comments:
     posts: 8
     # 设置列表滚动一轮的时长下限（秒）；实际时长按条数自动计算。
     duration: 46
+    # 设置页脚链接文案。
+    link_text: 去留言板
+    # 设置页脚链接地址；留空使用站点的 /about/。
+    link_url: /about/
     # 设置不参与展示的昵称；站长自己的回复可以填在这里。
     exclude_names: []
 
