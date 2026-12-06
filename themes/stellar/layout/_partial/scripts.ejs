@@ -19,6 +19,10 @@ function custom_inject() {
 
 <%- partial('scripts/runtime', {viewModel: typeof viewModel !== 'undefined' ? viewModel : null}) %>
 
+<% if (stellar_config('comments.dock.enable')) { %>
+<script data-stellar-script="core" defer src="<%- url_for('/js/comment-dock.js') %>?v=<%- stellar_info('version') %>"></script>
+<% } %>
+
 <!-- inject -->
 <%- custom_inject() %>
 

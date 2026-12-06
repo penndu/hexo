@@ -1,0 +1,44 @@
+<%
+// 右下角「近期评论」飘窗：数据由 /js/comment-dock.js 从 Artalk 拉取
+var dockConfig = stellar_config('comments.dock') || {}
+var artalkConfig = stellar_config('comments.artalk') || {}
+var dockEnabled = dockConfig.enable === true && Boolean(artalkConfig.server)
+var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 12
+var dockPosts = Number(dockConfig.posts) > 0 ? Math.floor(Number(dockConfig.posts)) : 8
+var dockDuration = Number(dockConfig.duration) > 0 ? Number(dockConfig.duration) : 46
+var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_names.filter(Boolean).join('|') : ''
+%>
+<% if (dockEnabled) { %>
+<div class="comment-dock" id="comment-dock"
+     data-server="<%= artalkConfig.server %>"
+     data-site="<%= artalkConfig.site || '' %>"
+     data-limit="<%= dockLimit %>"
+     data-posts="<%= dockPosts %>"
+     data-duration="<%= dockDuration %>"
+     data-exclude="<%= dockExclude %>">
+  <section class="comment-dock__panel" aria-label="近期评论">
+    <header class="comment-dock__hd">
+      <span class="comment-dock__dot" aria-hidden="true"></span>
+      <span class="comment-dock__title">近期评论</span>
+      <span class="comment-dock__count" data-role="count"></span>
+      <span class="comment-dock__spacer"></span>
+      <button class="comment-dock__icon" type="button" data-action="close" aria-label="收起近期评论">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="comment-dock__bd">
+      <ul class="comment-dock__list" data-role="list"></ul>
+      <p class="comment-dock__empty" data-role="empty" hidden>暂时没有可以展示的评论</p>
+    </div>
+    <footer class="comment-dock__ft">
+      <span class="comment-dock__source" data-role="source">Artalk</span>
+      <a class="comment-dock__write" href="#comments" data-role="write"><span>去评论区</span><span aria-hidden="true">→</span></a>
+    </footer>
+  </section>
+  <button class="comment-dock__fab" type="button" data-action="open" aria-label="展开近期评论">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="comment-dock__badge" data-role="badge"></span>
+    <span class="comment-dock__tip">近期评论</span>
+  </button>
+</div>
+<% } %>

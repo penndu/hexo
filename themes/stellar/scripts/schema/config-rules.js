@@ -243,6 +243,7 @@ const CONFIG_RULES = Object.freeze([
   ["comments.provider", { type: ["string", "null"], values: [null, "beaudar", "utterances", "giscus", "twikoo", "waline", "artalk"] }],
   ["comments.title", { type: ["string", "null"] }],
   ...["beaudar", "utterances", "giscus", "twikoo", "waline", "artalk"].map(id => [`comments.${id}`, parameterBag]),
+  ["comments.dock", parameterBag],
   ["tags.quot", {
     normalizer: "object",
     sealed: false,

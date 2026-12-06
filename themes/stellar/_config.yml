@@ -766,6 +766,19 @@ comments:
     # 设置 Artalk 图片上传器；null 表示使用默认行为。
     imageUploader: null
 
+  # 配置右下角「近期评论」飘窗；数据来自 Artalk 公开接口。
+  dock:
+    # 控制是否显示飘窗；需要同时配置 comments.artalk.server。
+    enable: false
+    # 设置飘窗内展示的评论条数。
+    limit: 12
+    # 设置聚合评论时扫描的文章数量（越新越好）。
+    posts: 8
+    # 设置列表滚动一轮的时长下限（秒）；实际时长按条数自动计算。
+    duration: 46
+    # 设置不参与展示的昵称；站长自己的回复可以填在这里。
+    exclude_names: []
+
 # 配置标签插件的默认表现。
 tags:
   # 配置 note 标签插件。
