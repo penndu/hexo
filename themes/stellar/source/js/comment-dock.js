@@ -33,6 +33,16 @@
 
   if (!config.server) return;
 
+  /* 文章页评论区缺席时，页脚链接回退到留言板 */
+  (function() {
+    var write = root.querySelector('[data-role="write"]');
+    if (!write || write.getAttribute('href') !== '#comments') return;
+    if (document.getElementById('comments')) return;
+    write.setAttribute('href', root.getAttribute('data-fallback-link') || '/about/');
+    var label = write.querySelector('span');
+    if (label) label.textContent = root.getAttribute('data-fallback-text') || '去留言板';
+  })();
+
   var STORAGE_CLOSED = 'stellar-comment-dock-closed';
   var CACHE_KEY = 'stellar-comment-dock-v2-' + config.limit + '-' + config.fetchLimit;
   var CACHE_TTL = 5 * 60 * 1000;
