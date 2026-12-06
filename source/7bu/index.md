@@ -36,6 +36,26 @@ cover: https://cdn.dusays.com/7bu-0.webp
 
 {% timeline %}
 
+<!-- node 2026 年 12 月 06 日 -->
+
+依赖安全审计触发的 29 条漏洞警报中，仅 7 条可在 Laravel 10 上直接修复，其余缺少完整修复线，故改为全量升级：框架升至 Laravel 12.74.0，同步更新 Composer 与 npm 依赖，移除废弃组件并处理版本冲突，最终两项安全审计均清零，为后续升级 Laravel 13 打好基础；
+
+<!-- node 2026 年 12 月 06 日 -->
+
+前端构建链由 Laravel Mix 迁移至 Vite 8、PostCSS、Less 与 Tailwind 4，统一使用 jQuery 4；通过自研构建脚本保留原有 Blade 加载方式及 `/js/app.js`、`/css/app.css` 等公开资源路径，干净安装、生产构建与 JavaScript 语法检查均通过，npm 审计零漏洞；
+
+<!-- node 2026 年 12 月 06 日 -->
+
+图床核心图片处理适配 Intervention Image 4 的 API 变化，重新实现图片读取、方向校正、编码、水印、缩略图及特殊格式预览；分别用 GD 与 Imagick 验证文字水印、图片水印、旋转、透明度与缩略图，修正动态水印的媒体类型，仅对 JPEG、WebP、AVIF、TIFF 等支持质量参数的格式传入质量值，PNG 缩略图继续无损输出，PSD、TIF、BMP 统一生成正确的 PNG 预览；
+
+<!-- node 2026 年 12 月 06 日 -->
+
+在 Laravel 12 发布后继续升级至 Laravel 13.45.0：重点处理 CSRF 中间件与 Sanctum 配置，为缓存中的 Collection、Eloquent Collection 和 Page 模型设置反序列化白名单，Session 暂时保留 PHP 序列化以避免升级后所有用户被迫重新登录；最终 19 个测试、33 个断言全部通过，真实 Redis 模型缓存与队列任务验证正常；
+
+<!-- node 2026 年 12 月 06 日 -->
+
+深度测试发现七牛 SDK 构造方法在 PHP 8.5 下产生弃用提示，且文本混入 Artisan 路由 JSON 输出；因 SDK 已是最新版，未改动随时可能被覆盖的 `vendor` 文件，改为引入 Composer 补丁机制与补丁锁文件，仅将构造参数改为显式 nullable；干净依赖安装确认补丁自动生效，生产路由 JSON 恢复纯净，七牛弃用提示与 fatal 错误均为零。
+
 <!-- node 2026 年 12 月 04 日 -->
 
 全站统一视觉改版：新增独立主题层统一配色与控件风格，内容区加宽并跟随屏幕宽度自适应，后台列表可展示更多列；
