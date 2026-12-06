@@ -346,6 +346,20 @@ comments:
       api: https://7bu.top/api/v1/upload
       token: 'Bearer 198|G3L9heu8LimK9YSaQzFwqGlfv6EhYTHVIOIcGzUX'
       resp: data.links.url
+  # 右下角「近期评论」飘窗
+  dock:
+    enable: true
+    limit: 20
+    fetch_limit: 40
+    rows: 6
+    exclude_names:
+      - Teacher Du
+    exclude_user_ids:
+      - 3
+    avatar: https://g.dusays.com/avatar/{hash}?s=64&d=identicon
+    link_text: 去留言板
+    link_url: https://dusays.com/about/
+    comment_link_text: 去评论区
 
 tags:
   note:
