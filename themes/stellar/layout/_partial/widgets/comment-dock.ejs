@@ -3,17 +3,28 @@
 var dockConfig = stellar_config('comments.dock') || {}
 var artalkConfig = stellar_config('comments.artalk') || {}
 var dockEnabled = dockConfig.enable === true && Boolean(artalkConfig.server)
-var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 6
+var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 20
+var dockRows = Number(dockConfig.rows) > 0 ? Math.floor(Number(dockConfig.rows)) : 6
 var dockFetchLimit = Number(dockConfig.fetch_limit) > 0 ? Math.floor(Number(dockConfig.fetch_limit)) : 20
 var dockAvatar = typeof dockConfig.avatar === 'string' && dockConfig.avatar.length > 0 ? dockConfig.avatar : 'https://cravatar.cn/avatar/{hash}?d=mp&s=64'
 var dockExcludeIds = Array.isArray(dockConfig.exclude_user_ids) ? dockConfig.exclude_user_ids.filter(function(id) { return id !== null && id !== undefined && id !== '' }).join('|') : ''
 var dockDuration = Number(dockConfig.duration) > 0 ? Number(dockConfig.duration) : 46
-var dockLink = typeof dockConfig.link_url === 'string' && dockConfig.link_url.length > 0 ? dockConfig.link_url : '/about/'
-var dockLinkText = typeof dockConfig.link_text === 'string' && dockConfig.link_text.length > 0 ? dockConfig.link_text : '去留言板'
+// 首页去留言板，其他页面跳本页评论区
+var dockIsHome = false
+try { dockIsHome = typeof is_home === 'function' ? is_home() : false } catch (e) { dockIsHome = false }
+var dockLinkText, dockLink
+if (dockIsHome) {
+  dockLink = typeof dockConfig.link_url === 'string' && dockConfig.link_url.length > 0 ? dockConfig.link_url : '/about/'
+  dockLinkText = typeof dockConfig.link_text === 'string' && dockConfig.link_text.length > 0 ? dockConfig.link_text : '去留言板'
+  dockLink = url_for(dockLink)
+} else {
+  dockLink = '#comments'
+  dockLinkText = typeof dockConfig.comment_link_text === 'string' && dockConfig.comment_link_text.length > 0 ? dockConfig.comment_link_text : '去评论区'
+}
 var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_names.filter(Boolean).join('|') : ''
 %>
 <% if (dockEnabled) { %>
-<div class="comment-dock" id="comment-dock"
+<div class="comment-dock" id="comment-dock" style="--dock-rows: <%= dockRows %>"
      data-server="<%= artalkConfig.server %>"
      data-site="<%= artalkConfig.site || '' %>"
      data-limit="<%= dockLimit %>"
@@ -38,7 +49,7 @@ var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_n
     </div>
     <footer class="comment-dock__ft">
       <span class="comment-dock__source" data-role="source">Artalk</span>
-      <a class="comment-dock__write" href="<%- url_for(dockLink) %>" data-role="write"><span><%= dockLinkText %></span><span aria-hidden="true">→</span></a>
+      <a class="comment-dock__write" href="<%- dockLink %>" data-role="write"><span><%= dockLinkText %></span><span aria-hidden="true">→</span></a>
     </footer>
   </section>
   <button class="comment-dock__fab" type="button" data-action="open" aria-label="展开近期评论">

@@ -193,7 +193,7 @@
     listEl.innerHTML = html + html; // 复制一份实现无缝纵向滚动
     bindAvatarFallback();
 
-    var seconds = Math.max(24, Math.round(items.length * 4.5));
+    var seconds = Math.max(24, Math.round(items.length * 4));
     listEl.style.setProperty('--dock-duration', seconds + 's');
 
     countEl.textContent = items.length + ' 条';

@@ -770,10 +770,12 @@ comments:
   dock:
     # 控制是否显示飘窗；需要同时配置 comments.artalk.server。
     enable: false
-    # 设置飘窗内展示的评论条数。
-    limit: 6
+    # 设置参与滚动的评论条数（过滤站长后取前 N 条）。
+    limit: 20
     # 设置每次从 Artalk 拉取的评论条数（过滤后取前 limit 条）。
-    fetch_limit: 20
+    fetch_limit: 40
+    # 设置飘窗内同时可见的评论行数。
+    rows: 6
     # 设置头像地址模板，{hash} 会被替换为评论者的邮箱哈希。
     avatar: https://cravatar.cn/avatar/{hash}?d=mp&s=64
     # 设置列表滚动一轮的时长下限（秒）；实际时长按条数自动计算。
@@ -782,6 +784,8 @@ comments:
     link_text: 去留言板
     # 设置页脚链接地址；留空使用站点的 /about/。
     link_url: /about/
+    # 设置非首页时的页脚链接文案。
+    comment_link_text: 去评论区
     # 设置不参与展示的昵称；站长自己的回复可以填在这里。
     exclude_names: []
     # 设置不参与展示的 Artalk 用户 ID；站长自己的回复可以填在这里。
