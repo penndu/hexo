@@ -1,5 +1,5 @@
 /* 右下角「近期评论」飘窗
- * 数据源：站点 /atom.xml（取最近文章）+ Artalk 公开接口 /api/v2/comments
+ * 数据源：Artalk 站点级最新评论接口 /api/v2/stats/latest_comments
  * 用法：由 layout/_partial/widgets/comment-dock.ejs 输出容器，配置见 comments.dock
  */
 (function() {
@@ -17,21 +17,25 @@
   var config = {
     server: (root.getAttribute('data-server') || '').replace(/\/+$/, ''),
     site: root.getAttribute('data-site') || '',
-    limit: parseInt(root.getAttribute('data-limit'), 10) || 12,
-    posts: parseInt(root.getAttribute('data-posts'), 10) || 8,
+    limit: parseInt(root.getAttribute('data-limit'), 10) || 6,
+    fetchLimit: parseInt(root.getAttribute('data-fetch-limit'), 10) || 20,
     duration: parseFloat(root.getAttribute('data-duration')) || 46,
+    avatar: root.getAttribute('data-avatar') || 'https://cravatar.cn/avatar/{hash}?d=mp&s=64',
     exclude: (root.getAttribute('data-exclude') || '')
       .split('|')
       .map(function(name) { return name.trim().toLowerCase(); })
-      .filter(Boolean)
+      .filter(Boolean),
+    excludeIds: (root.getAttribute('data-exclude-ids') || '')
+      .split('|')
+      .map(function(id) { return parseInt(id, 10); })
+      .filter(function(id) { return !isNaN(id); })
   };
 
   if (!config.server) return;
 
   var STORAGE_CLOSED = 'stellar-comment-dock-closed';
-  var CACHE_KEY = 'stellar-comment-dock-v1-' + config.posts + '-' + config.limit;
+  var CACHE_KEY = 'stellar-comment-dock-v2-' + config.limit + '-' + config.fetchLimit;
   var CACHE_TTL = 5 * 60 * 1000;
-  var AVATAR_BASE = 'https://cravatar.cn/avatar/';
 
   /* ---------- 状态：收起 / 展开 ---------- */
   function setClosed(closed) {
@@ -68,9 +72,7 @@
     if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
     if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
     if (diff < 86400 * 30) return Math.floor(diff / 86400) + ' 天前';
-    var month = String(time.getMonth() + 1);
-    var day = String(time.getDate());
-    return month + '/' + day;
+    return (time.getMonth() + 1) + '/' + time.getDate();
   }
 
   function plainText(html) {
@@ -105,47 +107,11 @@
     } catch (e) {}
   }
 
-  function recentPostPaths() {
-    return fetch('/atom.xml', { credentials: 'omit' })
-      .then(function(response) { return response.text(); })
-      .then(function(text) {
-        var doc = new DOMParser().parseFromString(text, 'application/xml');
-        var entries = Array.prototype.slice.call(doc.querySelectorAll('entry'));
-        var paths = [];
-        entries.forEach(function(entry) {
-          var link = entry.querySelector('link[rel="alternate"]') || entry.querySelector('link');
-          var href = link && link.getAttribute('href');
-          if (!href) return;
-          var path;
-          try {
-            path = new URL(href, location.origin).pathname;
-          } catch (e) {
-            return;
-          }
-          if (paths.indexOf(path) === -1) paths.push(path);
-        });
-        return paths.slice(0, config.posts);
-      });
-  }
-
-  function commentsOfPage(path) {
-    var query = [
-      'site_name=' + encodeURIComponent(config.site),
-      'page_key=' + encodeURIComponent(path),
-      'limit=20',
-      'sort_by=created_at',
-      'sort_dir=desc'
-    ].join('&');
-    return fetchJSON(config.server + '/api/v2/comments?' + query)
-      .then(function(data) { return data && data.comments ? data.comments : []; })
-      .catch(function() { return []; });
-  }
-
   function normalize(comment) {
-    var nick = (comment.nick || '匿名').trim();
     return {
       id: comment.id,
-      nick: nick,
+      uid: Number(comment.user_id),
+      nick: (comment.nick || '匿名').trim(),
       content: plainText(comment.content_marked || comment.content),
       date: comment.date,
       hash: comment.email_encrypted || '',
@@ -154,37 +120,40 @@
   }
 
   function collect() {
-    return recentPostPaths()
-      .then(function(paths) {
-        return Promise.all(paths.map(commentsOfPage));
-      })
-      .then(function(groups) {
-        var seen = {};
-        var items = [];
-        groups.forEach(function(group) {
-          group.forEach(function(comment) {
-            if (!comment || comment.visible === false || comment.is_pending) return;
-            var item = normalize(comment);
-            if (!item.content) return;
-            if (config.exclude.indexOf(item.nick.toLowerCase()) !== -1) return;
-            if (seen[item.id]) return;
-            seen[item.id] = true;
-            items.push(item);
-          });
-        });
-        items.sort(function(a, b) {
-          return String(b.date).localeCompare(String(a.date));
-        });
-        return items.slice(0, config.limit);
+    var query = [
+      'site_name=' + encodeURIComponent(config.site),
+      'limit=' + config.fetchLimit
+    ].join('&');
+
+    return fetchJSON(config.server + '/api/v2/stats/latest_comments?' + query).then(function(json) {
+      var list = (json && json.data) || [];
+      var items = [];
+
+      list.forEach(function(comment) {
+        if (!comment || comment.visible === false || comment.is_pending) return;
+        var item = normalize(comment);
+        if (!item.content) return;
+        if (config.excludeIds.indexOf(item.uid) !== -1) return;
+        if (config.exclude.indexOf(item.nick.toLowerCase()) !== -1) return;
+        items.push(item);
       });
+
+      items.sort(function(a, b) {
+        return String(b.date).localeCompare(String(a.date));
+      });
+      return items.slice(0, config.limit);
+    });
   }
 
   /* ---------- 渲染 ---------- */
   function avatarHTML(item) {
     var initial = escapeHTML(item.nick.slice(0, 1));
     if (!item.hash) return '<span class="comment-dock__avatar">' + initial + '</span>';
-    return '<img class="comment-dock__avatar" data-initial="' + initial + '" src="' + AVATAR_BASE +
-      escapeHTML(item.hash) + '?d=mp&s=64" alt="" width="26" height="26" loading="lazy" referrerpolicy="no-referrer">';
+    var src = config.avatar.indexOf('{hash}') !== -1
+      ? config.avatar.replace('{hash}', encodeURIComponent(item.hash))
+      : config.avatar.replace(/\/+$/, '') + '/' + encodeURIComponent(item.hash) + '?d=mp&s=64';
+    return '<img class="comment-dock__avatar" data-initial="' + initial + '" src="' + escapeHTML(src) +
+      '" alt="" width="26" height="26" loading="lazy" referrerpolicy="no-referrer">';
   }
 
   // 头像加载失败时退回昵称首字
@@ -224,7 +193,7 @@
     listEl.innerHTML = html + html; // 复制一份实现无缝纵向滚动
     bindAvatarFallback();
 
-    var seconds = Math.max(24, Math.round(items.length * 3.6));
+    var seconds = Math.max(24, Math.round(items.length * 4.5));
     listEl.style.setProperty('--dock-duration', seconds + 's');
 
     countEl.textContent = items.length + ' 条';

@@ -3,8 +3,10 @@
 var dockConfig = stellar_config('comments.dock') || {}
 var artalkConfig = stellar_config('comments.artalk') || {}
 var dockEnabled = dockConfig.enable === true && Boolean(artalkConfig.server)
-var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 12
-var dockPosts = Number(dockConfig.posts) > 0 ? Math.floor(Number(dockConfig.posts)) : 8
+var dockLimit = Number(dockConfig.limit) > 0 ? Math.floor(Number(dockConfig.limit)) : 6
+var dockFetchLimit = Number(dockConfig.fetch_limit) > 0 ? Math.floor(Number(dockConfig.fetch_limit)) : 20
+var dockAvatar = typeof dockConfig.avatar === 'string' && dockConfig.avatar.length > 0 ? dockConfig.avatar : 'https://cravatar.cn/avatar/{hash}?d=mp&s=64'
+var dockExcludeIds = Array.isArray(dockConfig.exclude_user_ids) ? dockConfig.exclude_user_ids.filter(function(id) { return id !== null && id !== undefined && id !== '' }).join('|') : ''
 var dockDuration = Number(dockConfig.duration) > 0 ? Number(dockConfig.duration) : 46
 var dockLink = typeof dockConfig.link_url === 'string' && dockConfig.link_url.length > 0 ? dockConfig.link_url : '/about/'
 var dockLinkText = typeof dockConfig.link_text === 'string' && dockConfig.link_text.length > 0 ? dockConfig.link_text : '去留言板'
@@ -15,9 +17,11 @@ var dockExclude = Array.isArray(dockConfig.exclude_names) ? dockConfig.exclude_n
      data-server="<%= artalkConfig.server %>"
      data-site="<%= artalkConfig.site || '' %>"
      data-limit="<%= dockLimit %>"
-     data-posts="<%= dockPosts %>"
+     data-fetch-limit="<%= dockFetchLimit %>"
+     data-avatar="<%= dockAvatar %>"
      data-duration="<%= dockDuration %>"
-     data-exclude="<%= dockExclude %>">
+     data-exclude="<%= dockExclude %>"
+     data-exclude-ids="<%= dockExcludeIds %>">
   <section class="comment-dock__panel" aria-label="近期评论">
     <header class="comment-dock__hd">
       <span class="comment-dock__dot" aria-hidden="true"></span>
