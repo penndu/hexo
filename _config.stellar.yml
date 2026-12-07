@@ -95,11 +95,11 @@ profiles:
     rightbar:
       widgets:
         - sjtp
-        - recent_comments
         - sffw
         - qbtc
         - ltgc
         - mmtg
+        - wzxx
     comments:
       enabled: false
   blog_index:
