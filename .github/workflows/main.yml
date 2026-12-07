@@ -25,7 +25,7 @@ jobs:
       run: node .github/scripts/check-yaml.mjs
     - name: hexo
       run: |
-        hexo g --slient
+        hexo g --silent
     - name: Deploy
       uses: peaceiris/actions-gh-pages@v4
       with:
