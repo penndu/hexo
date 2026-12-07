@@ -76,12 +76,10 @@ wezh:
       title: 归档
       url: /archives/
 
-recent_comments:
+wzxx:
   layout: markdown
   title: 网站信息
   content: |
-    本站运行数据；总字数按正文字符统计。
-
     <div id="site-info" class="site-info-widget">
       <div class="site-info-row">
         <span class="site-info-label">文章数目</span>

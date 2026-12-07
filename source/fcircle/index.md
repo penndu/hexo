@@ -11,11 +11,11 @@ leftbar:
 rightbar:
   widgets:
     - sjtp
-    - recent_comments
     - sffw
     - qbtc
     - ltgc
     - mmtg
+    - wzxx
 cover: https://cdn.dusays.com/fcircle-0.webp
 ---
 

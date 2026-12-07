@@ -9,12 +9,12 @@ leftbar:
     - recent
 rightbar:
   widgets:
-    - recent_comments
     - sffw
     - qbtc
     - ltgc
     - mmtg
     - sjtp
+    - wzxx
 cover: https://cdn.dusays.com/about-0.webp
 ---
 

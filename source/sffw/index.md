@@ -8,12 +8,12 @@ leftbar:
     - recent
 rightbar:
   widgets:
-    - recent_comments
     - sffw
     - qbtc
     - ltgc
     - mmtg
     - sjtp
+    - wzxx
 cover: https://cdn.dusays.com/sffw-0.webp
 ---
 

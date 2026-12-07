@@ -10,11 +10,11 @@ leftbar:
 rightbar:
   widgets:
     - sjtp
-    - recent_comments
     - sffw
     - qbtc
     - ltgc
     - mmtg
+    - wzxx
 cover: https://cdn.dusays.com/shuoshuo-0.webp
 ---
 
