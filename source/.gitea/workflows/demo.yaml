@@ -7,6 +7,8 @@ jobs:
     runs-on: self-hosted
     steps:
       - run: cd /root/blog/source && git fetch && git pull origin main
-      - run: rsync -av --delete /root/blog/source/ /root/hexo/source/ --exclude=.git
+      - run: cd /root/hexo && git pull --ff-only origin main
+      - run: rsync -av --delete /root/blog/source/ /root/hexo/source/ --exclude=.git --exclude=_hexo_scripts
+      - run: rsync -av /root/blog/source/_hexo_scripts/ /root/hexo/scripts/
       - run: cd /root/hexo && git add .
       - run: ssh 127.0.0.1 -C "cd /root/hexo && git commit -m a && git push -f origin main"

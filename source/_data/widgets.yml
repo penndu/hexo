@@ -78,243 +78,181 @@ wezh:
 
 recent_comments:
   layout: markdown
-  title: 近期评论
+  title: 网站信息
   content: |
-    <div id="recent-comments" style="margin-top: 10px;">
-      <!-- 加载按钮容器 -->
-      <div class="linklist center" style="grid-template-columns: repeat(1, 1fr); margin-bottom: 10px;" id="loadButtonContainer">
-        <a class="link" title="加载评论" href="javascript:void(0);" id="loadingBtn">
-          <div class="flex">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
-              <g fill="none">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle>
-                <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 17v-6"></path>
-                <circle cx="1" cy="1" r="1" fill="currentColor" transform="matrix(1 0 0 -1 11 9)"></circle>
-              </g>
-            </svg>
-            <span>加载评论中...</span>
-          </div>
-        </a>
+    本站运行数据；总字数按正文字符统计。
+
+    <div id="site-info" class="site-info-widget">
+      <div class="site-info-row">
+        <span class="site-info-label">文章数目</span>
+        <span class="site-info-value" data-key="posts">900 篇</span>
       </div>
-      <div id="recent-comments-list"></div>
+      <div class="site-info-row">
+        <span class="site-info-label">本站总字数</span>
+        <span class="site-info-value" data-key="words">1,247,486 字</span>
+      </div>
+      <div class="site-info-row">
+        <span class="site-info-label">最后更新</span>
+        <span class="site-info-value" data-key="updated">2026-12-04</span>
+      </div>
+      <div class="site-info-row">
+        <span class="site-info-label">分类数目</span>
+        <span class="site-info-value" data-key="categories">10 个</span>
+      </div>
+      <div class="site-info-row">
+        <span class="site-info-label">标签数目</span>
+        <span class="site-info-value" data-key="tags">200 个</span>
+      </div>
+      <div class="site-info-row">
+        <span class="site-info-label">运行天数</span>
+        <span class="site-info-value" data-key="days">2,708 天</span>
+      </div>
     </div>
 
     <style>
-      #recent-comments-list {
+      .site-info-widget {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        font-size: var(--fsp);
       }
 
-      #recent-comments-list .comment-card:first-child {
-        margin-top: 8px;
-      }
-
-      #recent-comments-list .comment-card:last-child {
-        margin-bottom: 8px;
-      }
-
-      .comment-card {
-        display: flex;
-        align-items: center;
-        padding: 8px 12px;
-        background: var(--block);
-        border-radius: 12px;
-        cursor: pointer;
-        user-select: none;
-        transition: background 0.3s;
-      }
-
-      .comment-card:hover {
-        background: var(--bg-a20);
-      }
-
-      .comment-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        overflow: hidden;
-        flex-shrink: 0;
-      }
-
-      .comment-avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .comment-body {
-        flex: 1;
-        margin-left: 12px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-width: 0;
-      }
-
-      .comment-header {
+      .site-info-row {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        font-size: var(--fsp);
-        color: var(--text-p1);
-        width: 100%;
-        min-width: 0;
+        align-items: baseline;
+        gap: 12px;
+        padding: 7px 2px;
       }
 
-      .comment-nick {
-        font-weight: 600;
-        color: var(--text-p1);
-        white-space: nowrap;
-        flex-shrink: 1;
-        max-width: 8em;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .site-info-row + .site-info-row {
+        border-top: 1px solid rgba(128, 128, 128, 0.16);
       }
 
-      .comment-time {
-        font-size: calc(var(--fsp) * 0.85);
-        color: var(--text-p3);
-        white-space: nowrap;
-        flex-shrink: 0;
-        margin-left: 12px;
-        max-width: 6em;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .comment-content {
-        font-size: var(--fsp);
+      .site-info-label {
         color: var(--text-p2);
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        margin-top: 4px;
-        width: 100%;
-        min-width: 0;
       }
 
-      .comment-content a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .comment-content a:hover {
-        text-decoration: underline;
+      .site-info-value {
+        color: var(--text-p1);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
     </style>
 
     <script>
-      const API_BASE = 'https://artalk.dusays.com/api/v2';
-      const SITE_NAME = '杜老师说';
-      const LIMIT = 6;
+      (function () {
+        var root = document.getElementById('site-info');
+        if (!root) return;
 
-      function timeAgo(dateString) {
-        const time = new Date(dateString.replace(' ', 'T'));
-        const now = new Date();
-        const seconds = Math.floor((now - time) / 1000);
+        var CACHE_KEY = 'dusays-site-info-v2';
+        var CACHE_TTL = 3600000;
+        var SINCE = '2019-07-10';
+        var SNAPSHOT = {
+          posts: '900 篇',
+          words: '1,247,486 字',
+          updated: '2026-12-04',
+          categories: '10 个',
+          tags: '200 个'
+        };
 
-        const intervals = [
-          { label: '年', seconds: 31536000 },
-          { label: '个月', seconds: 2592000 },
-          { label: '天', seconds: 86400 },
-          { label: '小时', seconds: 3600 },
-          { label: '分钟', seconds: 60 },
-          { label: '秒', seconds: 1 }
-        ];
-
-        for (const interval of intervals) {
-          const count = Math.floor(seconds / interval.seconds);
-          if (count > 0) {
-            return `${count}${interval.label}前`;
-          }
+        function fmt(n) {
+          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
-        return '刚刚';
-      }
 
-      function getAvatarUrl(emailEncrypted) {
-        return `https://g.dusays.com/avatar/${emailEncrypted}?s=80&d=identicon`;
-      }
+        function runDays(since) {
+          return Math.floor((Date.now() - new Date(since + 'T00:00:00+08:00').getTime()) / 86400000) + 1;
+        }
 
-      async function loadRecentComments() {
-        const btn = document.getElementById('loadingBtn');
-        const btnContainer = document.getElementById('loadButtonContainer');
-        const list = document.getElementById('recent-comments-list');
+        function apply(stats) {
+          Object.keys(stats).forEach(function (k) {
+            var el = root.querySelector('[data-key="' + k + '"]');
+            if (el) el.textContent = stats[k];
+          });
+        }
 
-        const svgIcon = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
-            <g fill="none">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle>
-              <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 17v-6"></path>
-              <circle cx="1" cy="1" r="1" fill="currentColor" transform="matrix(1 0 0 -1 11 9)"></circle>
-            </g>
-          </svg>
-        `;
+        function cache(stats) {
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), stats: stats }));
+          } catch (e) {}
+        }
 
-        // 更新按钮为加载中状态
-        btn.innerHTML = `${svgIcon}<span>加载评论中...</span>`;
-        btn.removeAttribute('style'); // 移除按钮样式
-        btn.style.pointerEvents = 'none'; // 仅保留功能所需的样式
+        function withDays(stats, since) {
+          stats.days = fmt(runDays(since || SINCE)) + ' 天';
+          return stats;
+        }
+
+        // 运行天数不依赖数据源，先落地
+        apply(withDays({}, SINCE));
 
         try {
-          const url = `${API_BASE}/stats/latest_comments?site_name=${SITE_NAME}&limit=${LIMIT}`;
-          const res = await fetch(url);
-          const json = await res.json();
-          const comments = json.data || [];
-
-          if (comments.length === 0) {
-            // 暂无评论状态
-            list.innerHTML = '';
-            btn.innerHTML = `${svgIcon}<span>暂无评论</span>`;
-            btn.removeAttribute('style'); // 移除按钮样式
-            btn.style.pointerEvents = 'none'; // 仅保留功能所需的样式
-          } else {
-            // 加载成功，渲染评论列表
-            list.innerHTML = comments.map(c => {
-              const timeText = timeAgo(c.date);
-              const avatarUrl = getAvatarUrl(c.email_encrypted);
-              const pageLink = `${c.page_url}#atk-comment-${c.id}`;
-              const contentPreview = c.content.replace(/<[^>]+>/g, '').slice(0, 60);
-
-              // 昵称转义 + 长度截断，避免超长昵称撑爆卡片或被注入 HTML
-              const rawNick = (c.nick || '匿名').replace(/[<>&"']/g, ch => ({
-                '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;'
-              }[ch]));
-              const nickDisplay = rawNick.length > 12 ? rawNick.slice(0, 12) + '…' : rawNick;
-              const nickTitle = rawNick;
-
-              return `
-                <div class="comment-card" onclick="window.open('${pageLink}', '_blank')">
-                  <div class="comment-avatar">
-                    <img src="${avatarUrl}" alt="头像" />
-                  </div>
-                  <div class="comment-body">
-                    <div class="comment-header">
-                      <span class="comment-nick" title="${nickTitle}">${nickDisplay}</span>
-                      <span class="comment-time" title="${c.date}">${timeText}</span>
-                    </div>
-                    <div class="comment-content">
-                      <a href="${pageLink}" target="_blank" rel="noopener">${contentPreview}</a>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('');
-            // 隐藏按钮容器
-            btnContainer.style.display = 'none';
+          var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+          if (c && c.stats && Date.now() - c.t < CACHE_TTL) {
+            apply(withDays(c.stats, SINCE));
+            return;
           }
+        } catch (e) {}
 
-        } catch (err) {
-          console.error(err);
-          // 加载失败状态
-          btn.innerHTML = `${svgIcon}<span>加载失败，点击重试</span>`;
-          btn.removeAttribute('style'); // 移除按钮样式
-          btn.onclick = () => {
-            btn.onclick = null; // 防止重复点击
-            loadRecentComments();
-          };
-          list.innerHTML = '';
+        function fromSitemap(xml) {
+          var doc = new DOMParser().parseFromString(xml, 'application/xml');
+          var urls = doc.getElementsByTagName('url');
+          var n = 0, latest = '';
+          for (var i = 0; i < urls.length; i++) {
+            var loc = urls[i].getElementsByTagName('loc')[0];
+            var u = loc ? loc.textContent : '';
+            if (u.indexOf('/posts/') < 0) continue;
+            n++;
+            var mod = urls[i].getElementsByTagName('lastmod')[0];
+            var d = mod ? mod.textContent : '';
+            if (d > latest) latest = d;
+          }
+          // sitemap 的 lastmod 是 UTC 日期；本站文章 date 恒为 T16:00:00Z，+1 天即北京时间发布日
+          var cst = latest ? new Date(Date.parse(latest + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10) : '';
+          return { posts: n, updated: cst };
         }
-      }
-      loadRecentComments();
+
+        function sitemapFallback() {
+          return fetch('/sitemap.xml', { cache: 'force-cache' })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.status);
+              return res.text();
+            })
+            .then(function (xml) {
+              var s = fromSitemap(xml);
+              if (!s.posts) throw new Error('no posts in sitemap');
+              var out = withDays({
+                posts: fmt(s.posts) + ' 篇',
+                words: SNAPSHOT.words,
+                updated: s.updated || SNAPSHOT.updated,
+                categories: SNAPSHOT.categories,
+                tags: SNAPSHOT.tags
+              }, SINCE);
+              apply(out);
+              cache(out);
+            })
+            .catch(function () {
+              // 三级降级：保留页面内嵌的快照值
+            });
+        }
+
+        // 一级：构建期生成的小文件（约 260 字节）
+        fetch('/site-stats.json', { cache: 'force-cache' })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.json();
+          })
+          .then(function (d) {
+            var out = withDays({
+              posts: fmt(d.posts) + ' 篇',
+              words: fmt(d.words) + ' 字',
+              updated: d.updated || SNAPSHOT.updated,
+              categories: fmt(d.categories) + ' 个',
+              tags: fmt(d.tags) + ' 个'
+            }, d.since);
+            apply(out);
+            cache(out);
+          })
+          .catch(sitemapFallback);
+      })();
     </script>
