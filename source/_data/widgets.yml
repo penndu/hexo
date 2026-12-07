@@ -82,28 +82,44 @@ wzxx:
   content: |
     <div id="site-info" class="site-info-widget">
       <div class="site-info-row">
-        <span class="site-info-label">文章数目</span>
+        <svg class="site-info-icon" data-icon="posts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>
+        <span class="site-info-label">文章数目：</span>
         <span class="site-info-value" data-key="posts">900 篇</span>
       </div>
       <div class="site-info-row">
-        <span class="site-info-label">本站总字数</span>
+        <svg class="site-info-icon" data-icon="comments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.4-.8L4 20l1.8-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>
+        <span class="site-info-label">评论数目：</span>
+        <span class="site-info-value" data-key="comments">46,259 条</span>
+      </div>
+      <div class="site-info-row">
+        <svg class="site-info-icon" data-icon="words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 10 5h4l6 14M6.8 14h10.4"/><path d="M3 21h18"/></svg>
+        <span class="site-info-label">本站总字数：</span>
         <span class="site-info-value" data-key="words">1,247,486 字</span>
       </div>
       <div class="site-info-row">
-        <span class="site-info-label">最后更新</span>
-        <span class="site-info-value" data-key="updated">2026-12-04</span>
-      </div>
-      <div class="site-info-row">
-        <span class="site-info-label">分类数目</span>
+        <svg class="site-info-icon" data-icon="categories" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 11h18"/></svg>
+        <span class="site-info-label">分类数目：</span>
         <span class="site-info-value" data-key="categories">10 个</span>
       </div>
       <div class="site-info-row">
-        <span class="site-info-label">标签数目</span>
+        <svg class="site-info-icon" data-icon="tags" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+        <span class="site-info-label">标签数目：</span>
         <span class="site-info-value" data-key="tags">200 个</span>
       </div>
       <div class="site-info-row">
-        <span class="site-info-label">运行天数</span>
+        <svg class="site-info-icon" data-icon="days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6M19 3l3 3"/></svg>
+        <span class="site-info-label">运行天数：</span>
         <span class="site-info-value" data-key="days">2,708 天</span>
+      </div>
+      <div class="site-info-row">
+        <svg class="site-info-icon" data-icon="since" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span class="site-info-label">建站时间：</span>
+        <span class="site-info-value" data-key="since">2019-07-10</span>
+      </div>
+      <div class="site-info-row">
+        <svg class="site-info-icon" data-icon="updated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+        <span class="site-info-label">最后更新：</span>
+        <span class="site-info-value" data-key="updated">2026-12-04</span>
       </div>
     </div>
 
@@ -116,17 +132,33 @@ wzxx:
 
       .site-info-row {
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
         padding: 7px 2px;
       }
 
       .site-info-row + .site-info-row {
-        border-top: 1px solid rgba(128, 128, 128, 0.16);
+        border-top: 1px dashed rgba(128, 128, 128, 0.22);
       }
 
+      .site-info-icon {
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        color: var(--text-p2);
+      }
+
+      .site-info-icon[data-icon="posts"] { color: #4a86c8; }
+      .site-info-icon[data-icon="comments"] { color: #5a6b7b; }
+      .site-info-icon[data-icon="words"] { color: #7a6bc4; }
+      .site-info-icon[data-icon="categories"] { color: #c99236; }
+      .site-info-icon[data-icon="tags"] { color: #dd8438; }
+      .site-info-icon[data-icon="days"] { color: #cf5f58; }
+      .site-info-icon[data-icon="since"] { color: #c05a7a; }
+      .site-info-icon[data-icon="updated"] { color: #3f9588; }
+
       .site-info-label {
+        flex: 1;
         color: var(--text-p2);
         white-space: nowrap;
       }
@@ -144,15 +176,20 @@ wzxx:
         var root = document.getElementById('site-info');
         if (!root) return;
 
-        var CACHE_KEY = 'dusays-site-info-v2';
+        var CACHE_KEY = 'dusays-site-info-v3';
         var CACHE_TTL = 3600000;
         var SINCE = '2019-07-10';
+        var ARTALK = 'https://artalk.dusays.com';
+        var ARTALK_SITE = '杜老师说';
+        var COMMENTS_KEY = 'dusays-site-comments-v1';
         var SNAPSHOT = {
           posts: '900 篇',
           words: '1,247,486 字',
           updated: '2026-12-04',
           categories: '10 个',
-          tags: '200 个'
+          tags: '200 个',
+          comments: '46,259 条',
+          since: SINCE
         };
 
         function fmt(n) {
@@ -181,8 +218,43 @@ wzxx:
           return stats;
         }
 
+        function setComments(n) {
+          apply({ comments: fmt(n) + ' 条' });
+        }
+
+        // 评论数走 Artalk 独立请求，不阻塞主统计链路
+        function loadComments() {
+          try {
+            var c = JSON.parse(sessionStorage.getItem(COMMENTS_KEY) || 'null');
+            if (c && typeof c.n === 'number' && Date.now() - c.t < CACHE_TTL) {
+              setComments(c.n);
+              return;
+            }
+          } catch (e) {}
+
+          var url = ARTALK + '/api/v2/stats/site_comment?site_name=' + encodeURIComponent(ARTALK_SITE);
+          fetch(url, { credentials: 'omit' })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.status);
+              return res.json();
+            })
+            .then(function (d) {
+              var n = d && d.data;
+              if (typeof n !== 'number' || n < 0) throw new Error('bad comment count');
+              setComments(n);
+              try {
+                sessionStorage.setItem(COMMENTS_KEY, JSON.stringify({ t: Date.now(), n: n }));
+              } catch (e) {}
+            })
+            .catch(function () {
+              // 保留页面内嵌的评论数快照
+            });
+        }
+
         // 运行天数不依赖数据源，先落地
         apply(withDays({}, SINCE));
+        // 必须早于主缓存的 return 分支
+        loadComments();
 
         try {
           var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
@@ -224,7 +296,8 @@ wzxx:
                 words: SNAPSHOT.words,
                 updated: s.updated || SNAPSHOT.updated,
                 categories: SNAPSHOT.categories,
-                tags: SNAPSHOT.tags
+                tags: SNAPSHOT.tags,
+                since: SNAPSHOT.since
               }, SINCE);
               apply(out);
               cache(out);
@@ -246,7 +319,8 @@ wzxx:
               words: fmt(d.words) + ' 字',
               updated: d.updated || SNAPSHOT.updated,
               categories: fmt(d.categories) + ' 个',
-              tags: fmt(d.tags) + ' 个'
+              tags: fmt(d.tags) + ' 个',
+              since: d.since || SNAPSHOT.since
             }, d.since);
             apply(out);
             cache(out);
