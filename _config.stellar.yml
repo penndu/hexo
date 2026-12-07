@@ -144,12 +144,12 @@ profiles:
       widgets:
         - ghrepo
         - toc
-        - recent_comments
         - sffw
         - qbtc
         - ltgc
         - mmtg
         - sjtp
+        - wzxx
   wiki:
     active_menu: null
     leftbar:
