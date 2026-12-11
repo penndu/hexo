@@ -102,6 +102,10 @@
   &__panel:hover &__list
     animation-play-state: paused
 
+  &.is-closed &__list
+  &.is-paused &__list
+    animation-play-state: paused
+
   &__item
     display: block
     margin: 0 9px 6px
@@ -177,6 +181,10 @@
     text-align: center
     font-size: 12.5px
     color: var(--text-p3)
+
+    &.is-retry
+      color: var(--theme)
+      cursor: pointer
 
   &__ft
     display: flex
@@ -281,10 +289,13 @@
   100%
     opacity: 0
 
-// 窄屏不常驻，避免遮挡正文
+// 窄屏默认收成圆钮（脚本会加 is-closed），点开展成浮层
 @media (max-width: $device-laptop)
   .comment-dock
-    display: none !important
+    inset-inline-end: 16px
+    bottom: 16px
+    width: 268px
+    max-width: calc(100vw - 32px)
 
 @media (prefers-reduced-motion: reduce)
   .comment-dock

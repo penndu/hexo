@@ -60,6 +60,10 @@
     if (localStorage.getItem(STORAGE_CLOSED) === '1') root.classList.add('is-closed');
   } catch (e) {}
 
+  // 窄屏默认收成圆钮，点开再看，避免整块遮挡正文
+  var narrowQuery = window.matchMedia('(max-width: 1180px)');
+  if (narrowQuery.matches) root.classList.add('is-closed');
+
   root.addEventListener('click', function(event) {
     var action = event.target.closest('[data-action]');
     if (!action) return;
@@ -178,9 +182,18 @@
     });
   }
 
+  function isInternal(url) {
+    try {
+      return new URL(url, location.href).origin === location.origin;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function itemHTML(item) {
+    var manual = !isInternal(item.url);
     return '<li class="comment-dock__item"><a class="comment-dock__link" href="' +
-      escapeHTML(item.url) + '" target="_blank" rel="noopener">' +
+      escapeHTML(item.url) + '"' + (manual ? ' target="_blank" rel="noopener"' : '') + '>' +
       avatarHTML(item) +
       '<span class="comment-dock__main">' +
       '<span class="comment-dock__meta">' +
@@ -192,6 +205,9 @@
   }
 
   function render(items) {
+    emptyEl.hidden = true;
+    emptyEl.classList.remove('is-retry');
+
     if (!items.length) {
       emptyEl.hidden = false;
       countEl.textContent = '';
@@ -212,22 +228,61 @@
     root.classList.add('is-ready');
   }
 
+  /* ---------- 动效节流：页面隐藏或组件移出视口时暂停 ---------- */
+  function setPaused(paused) {
+    root.classList.toggle('is-paused', paused);
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    setPaused(document.hidden);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        setPaused(!entry.isIntersecting || document.hidden);
+      });
+    }, { threshold: 0 }).observe(root);
+  }
+
   /* ---------- 启动 ---------- */
+  var retried = false;
+
+  function showError() {
+    emptyEl.hidden = false;
+    emptyEl.textContent = '评论加载失败，点此重试';
+    emptyEl.classList.add('is-retry');
+    countEl.textContent = '';
+    root.classList.add('is-ready');
+  }
+
+  function load() {
+    collect()
+      .then(function(items) {
+        if (items.length) writeCache(items);
+        render(items);
+      })
+      .catch(function() {
+        // 先给出可点击的失败态，再在后台静默重试一次
+        showError();
+        if (!retried) {
+          retried = true;
+          setTimeout(load, 30000);
+        }
+      });
+  }
+
+  emptyEl.addEventListener('click', function() {
+    if (!emptyEl.classList.contains('is-retry')) return;
+    retried = false;
+    load();
+  });
+
   var cached = readCache();
   if (cached && cached.length) {
     render(cached);
   } else {
-    var start = function() {
-      collect()
-        .then(function(items) {
-          if (items.length) writeCache(items);
-          render(items);
-        })
-        .catch(function() {
-          root.parentNode && root.parentNode.removeChild(root);
-        });
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
-    else setTimeout(start, 1200);
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 });
+    else setTimeout(load, 1200);
   }
 })();
