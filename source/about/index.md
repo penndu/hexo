@@ -74,6 +74,12 @@ cover: https://cdn.dusays.com/about-0.webp
 
 评论系统更换为二次开发版本，并新增 AI 自动化回复；
 
+{% endtimeline %}
+
+{% folding 点击查看更多内容 %}
+
+{% timeline %}
+
 <!-- node 2026 年 10 月 04 日 -->
 
 参照首页长度限制调整首页文章显示数量；
@@ -85,12 +91,6 @@ cover: https://cdn.dusays.com/about-0.webp
 <!-- node 2026 年 07 月 19 日 -->
 
 图床服务出现突发异常故障，已完成修复并发布公告致歉；
-
-{% endtimeline %}
-
-{% folding 点击查看更多内容 %}
-
-{% timeline %}
 
 <!-- node 2025 年 02 月 18 日 -->
 
