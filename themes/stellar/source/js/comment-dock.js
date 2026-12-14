@@ -167,7 +167,7 @@
       ? config.avatar.replace('{hash}', encodeURIComponent(item.hash))
       : config.avatar.replace(/\/+$/, '') + '/' + encodeURIComponent(item.hash) + '?d=mp&s=64';
     return '<img class="comment-dock__avatar" data-initial="' + initial + '" src="' + escapeHTML(src) +
-      '" alt="" width="26" height="26" loading="lazy" referrerpolicy="no-referrer">';
+      '" alt="" width="26" height="26" loading="eager" decoding="async" referrerpolicy="no-referrer">';
   }
 
   // 头像加载失败时退回昵称首字
