@@ -62,8 +62,18 @@
     letter-spacing: 0.01em
 
   &__count
-    font-size: 11.5px
-    color: var(--text-p3)
+    font-size: 10.5px
+    font-weight: 600
+    color: var(--theme)
+    background: var(--theme-a10)
+    border-radius: 100px
+    padding: 1px 8px
+    line-height: 1.6
+    letter-spacing: 0.01em
+    flex: 0 0 auto
+
+    &:empty
+      display: none
 
   &__spacer
     flex: 1 1 auto
@@ -155,7 +165,8 @@
     font-size: 12px
     font-weight: 600
     color: var(--text)
-    max-width: 108px
+    min-width: 0
+    flex: 0 1 auto
     overflow: hidden
     text-overflow: ellipsis
     white-space: nowrap
@@ -164,6 +175,9 @@
     font-size: 10.5px
     color: var(--text-p3)
     flex: 0 0 auto
+    margin-inline-start: auto
+    padding-inline-start: 8px
+    font-variant-numeric: tabular-nums
 
   &__text
     font-size: 11.5px

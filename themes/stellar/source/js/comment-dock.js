@@ -160,14 +160,31 @@
   }
 
   /* ---------- 渲染 ---------- */
-  function avatarHTML(item) {
-    var initial = escapeHTML(item.nick.slice(0, 1));
-    if (!item.hash) return '<span class="comment-dock__avatar">' + initial + '</span>';
-    var src = config.avatar.indexOf('{hash}') !== -1
+  function avatarSrc(item) {
+    if (!item.hash) return '';
+    return config.avatar.indexOf('{hash}') !== -1
       ? config.avatar.replace('{hash}', encodeURIComponent(item.hash))
       : config.avatar.replace(/\/+$/, '') + '/' + encodeURIComponent(item.hash) + '?d=mp&s=64';
+  }
+
+  function avatarHTML(item) {
+    var initial = escapeHTML(item.nick.slice(0, 1));
+    var src = avatarSrc(item);
+    if (!src) return '<span class="comment-dock__avatar">' + initial + '</span>';
     return '<img class="comment-dock__avatar" data-initial="' + initial + '" src="' + escapeHTML(src) +
-      '" alt="" width="26" height="26" loading="eager" decoding="async" referrerpolicy="no-referrer">';
+      '" alt="" width="26" height="26" loading="eager" decoding="async" fetchpriority="high"' +
+      ' referrerpolicy="no-referrer">';
+  }
+
+  // 数据到手就先把头像请求全部发出去，不依赖面板是否展开、是否进入首帧绘制
+  function preloadAvatars(items) {
+    items.forEach(function(item) {
+      var src = avatarSrc(item);
+      if (!src) return;
+      var probe = new Image();
+      probe.decoding = 'async';
+      probe.src = src;
+    });
   }
 
   // 头像加载失败时退回昵称首字
@@ -215,6 +232,7 @@
       return;
     }
 
+    preloadAvatars(items);
     var html = items.map(itemHTML).join('');
     listEl.innerHTML = html + html; // 复制一份实现无缝纵向滚动
     bindAvatarFallback();
