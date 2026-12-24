@@ -117,21 +117,6 @@ profiles:
     listing_nav:
       enabled: true
       tabs: []
-  topic:
-    path: /topic/
-    active_menu: post
-  wiki_index:
-    path: /wiki/
-    active_menu: null
-    leftbar:
-      widgets:
-        - related
-        - recent
-    rightbar:
-      widgets: []
-    listing_nav:
-      enabled: true
-      tabs: []
   post:
     active_menu: post
     leftbar:
@@ -150,59 +135,6 @@ profiles:
         - mmtg
         - sjtp
         - wzxx
-  wiki:
-    active_menu: null
-    leftbar:
-      widgets:
-        - tree
-        - related
-        - recent
-    rightbar:
-      widgets:
-        - ghrepo
-        - toc
-  notebooks:
-    path: /notebooks/
-    active_menu: null
-    leftbar:
-      widgets:
-        - recent
-    rightbar:
-      widgets: []
-  notebook:
-    active_menu: null
-    leftbar:
-      widgets:
-        - tagtree
-        - recent
-    rightbar:
-      widgets: []
-    listing:
-      excerpt_length: 128
-      per_page: null
-      sort:
-        field: updated
-        direction: desc
-    tag_icons: {}
-  note:
-    active_menu: null
-    leftbar:
-      widgets:
-        - tagtree
-        - recent
-    rightbar:
-      widgets:
-        - toc
-  author:
-    path: /author/
-    active_menu: post
-    leftbar:
-      widgets:
-        - recent
-        - timeline
-    rightbar:
-      widgets:
-        - timeline
   error:
     path: /404.html
     image: https://jsd.dusays.com/npm/dusays/404.svg
@@ -299,43 +231,6 @@ search:
 comments:
   provider: artalk
   title: 快来参与讨论吧~
-  beaudar:
-    repo: xxx/xxx
-    issue-term: pathname
-    issue-number: null
-    theme: preferred-color-scheme
-    label: null
-    input-position: top
-    comment-order: desc
-    keep-theme: null
-    loading: false
-    branch: main
-  utterances:
-    repo: xxx/xxx
-    issue-term: pathname
-    issue-number: null
-    theme: preferred-color-scheme
-    label: null
-  giscus:
-    data-repo: xxx/xxx
-    data-repo-id: null
-    data-category: null
-    data-category-id: null
-    data-mapping: pathname
-    data-strict: 0
-    data-reactions-enabled: 1
-    data-emit-metadata: 0
-    data-input-position: top
-    data-theme: preferred_color_scheme
-    data-lang: zh-CN
-    data-loading: null
-    crossorigin: anonymous
-  twikoo:
-    envId: https://xxx
-  waline:
-    serverURL: https://waline.vercel.app
-    commentCount: true
-    pageview: false
   artalk:
     server: https://artalk.dusays.com
     css: https://artalk.dusays.com/dist/Artalk.css
