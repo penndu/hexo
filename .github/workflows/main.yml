@@ -1,31 +1,74 @@
 name: CI
+
 env:
   TZ: Asia/Shanghai
+  NODE_VERSION: '26.15.0'
+
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
   schedule:
     - cron: '30 16 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7.0.1
-    - uses: actions/setup-node@v7
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
       with:
-        node-version: '26'
-        cache: 'npm'
+        fetch-depth: 1
+        persist-credentials: false
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: npm
         cache-dependency-path: package-lock.json
-    - name: npm
+
+    # 仅在 Node 版本和锁文件完全一致时复用；不设置 restore-keys，避免旧依赖混入。
+    - name: Cache locked node_modules
+      id: node_modules
+      uses: actions/cache@v4
+      with:
+        path: node_modules
+        key: hexo-node-modules-${{ runner.os }}-${{ runner.arch }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
+
+    - name: Install locked dependencies
+      if: steps.node_modules.outputs.cache-hit != 'true'
+      run: npm ci --prefer-offline --no-audit --no-fund
+
+    - name: Reuse locked dependencies
+      if: steps.node_modules.outputs.cache-hit == 'true'
+      run: npm install --prefer-offline --no-audit --no-fund
+
+    - name: Verify dependencies and lockfile
       run: |
-        npm i -g hexo-cli
-        npm i
+        npm ls --all >/dev/null
+        git diff --exit-code -- package.json package-lock.json
+
     - name: Validate YAML
       run: node .github/scripts/check-yaml.mjs
-    - name: hexo
+
+    # 使用项目锁定的 Hexo；每次从空 public 构建，不恢复 db.json 或旧产物。
+    - name: Build Hexo
+      run: npm run build -- --silent
+
+    - name: Verify build output
       run: |
-        hexo g --silent
+        test -s public/index.html
+        test -s public/search.json
+        test -s public/sitemap.xml
+
     - name: Deploy
       uses: peaceiris/actions-gh-pages@v4
       with:
@@ -33,3 +76,7 @@ jobs:
         external_repository: penndu/my-website
         publish_branch: master
         publish_dir: ./public
+        enable_jekyll: false
+        keep_files: false
+        allow_empty_commit: false
+        force_orphan: false
