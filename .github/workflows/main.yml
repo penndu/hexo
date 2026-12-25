@@ -38,7 +38,7 @@ jobs:
     # 仅在 Node 版本和锁文件完全一致时复用；不设置 restore-keys，避免旧依赖混入。
     - name: Cache locked node_modules
       id: node_modules
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: node_modules
         key: hexo-node-modules-${{ runner.os }}-${{ runner.arch }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
