@@ -1,0 +1,434 @@
+# Stellar v2 site overrides.
+
+preconnect:
+  - https://gcore.jsdelivr.net
+  - https://unpkg.com
+  - https://cdn.jsdelivr.net
+  - https://cdnjs.cloudflare.com
+  - https://jsd.dusays.com
+
+topbar:
+  enabled: false
+  brand:
+    image:
+      src: https://bu.dusays.com/2026/10/10/6ac9f94769e71.ico
+      variant: avatar
+    name: 杜老师说
+    tagline: dusays.com
+    href: /
+
+leftbar:
+  brand:
+    search: true
+    style: compact # compact | regular
+    ghrepo: null
+    image:
+      src: https://bu.dusays.com/2026/10/10/6ac9f94769e71.ico
+      variant: avatar
+    name: 杜老师说
+    tagline: dusays.com
+    href: /
+  # 设置 Leftbar 菜单列数（1–5）；1–2 列显示图标与标题，3–5 列仅显示居中的图标。
+  menu_columns: 2
+  menu:
+    - id: post
+      accent: '#1BCDFC'
+      icon: default:documents
+      title: 博客
+      url: /
+    - id: wiki
+      accent: '#3DC550'
+      icon: example:notebook
+      title: 图床
+      url: https://7bu.top/
+    - id: explore
+      accent: '#FA6400'
+      icon: example:planet
+      title: 开往
+      url: https://www.travellings.cn/go.html
+    - id: social
+      accent: '#F44336'
+      icon: example:chat
+      title: 聊天
+      url: https://chat.dusays.com/signup_user_complete/?id=pmsp46j6ji8xdpket1pohptpnr&md=link&sbr=fa
+  footer:
+    actions:
+      - type: link
+        icon: https://jsd.dusays.com/npm/dusays@5.0.0/020-rss.svg
+        title: RSS
+        url: https://dusays.com/atom.xml
+      - type: link
+        icon: https://jsd.dusays.com/npm/dusays@5.0.0/031-twitch.svg
+        title: Unsplash
+        url: https://a.dusays.com/
+      - type: link
+        icon: https://jsd.dusays.com/npm/dusays@5.0.0/033-spotify.svg
+        title: 站点地图
+        url: https://dusays.com/sitemap.xml
+      - type: spacer
+      - type: dropdown
+        icon: solar:sun-2-line-duotone
+        title: 配色
+        items:
+          - type: button
+            icon: solar:sun-2-line-duotone
+            title: 浅色
+            onclick: "setColorScheme('light')"
+          - type: button
+            icon: solar:moon-sleep-line-duotone
+            title: 深色
+            onclick: "setColorScheme('dark')"
+          - type: button
+            icon: solar:laptop-minimalistic-line-duotone
+            title: 跟随系统
+            onclick: "setColorScheme('auto')"
+            # onclick: "setColorScheme(document.documentElement.dataset.theme === 'light' ? 'dark' : document.documentElement.dataset.theme === 'dark' ? 'auto' : 'light')"
+
+profiles:
+  home:
+    active_menu: post
+    leftbar:
+      widgets:
+        - welcome
+        - sylj
+        - recent
+    rightbar:
+      widgets:
+        - sjtp
+        - sffw
+        - qbtc
+        - ltgc
+        - mmtg
+        - wzxx
+    comments:
+      enabled: false
+  blog_index:
+    path: /blog/
+    active_menu: post
+    leftbar:
+      widgets:
+        - welcome
+        - recent
+    rightbar:
+      widgets:
+        - qbtc
+        - ltgc
+        - mmtg
+    listing_nav:
+      enabled: true
+      tabs: []
+  post:
+    active_menu: post
+    leftbar:
+      widgets:
+        - wezh
+        - welcome
+        - related
+        - recent
+    rightbar:
+      widgets:
+        - ghrepo
+        - toc
+        - sffw
+        - qbtc
+        - ltgc
+        - mmtg
+        - sjtp
+        - wzxx
+  error:
+    path: /404.html
+    image: https://jsd.dusays.com/npm/dusays/404.svg
+    active_menu: post
+    comments:
+      enabled: false
+    leftbar:
+      widgets:
+        - wezh
+        - welcome
+        - recent
+    rightbar:
+      widgets:
+        - qbtc
+        - ltgc
+        - mmtg
+  page:
+    leftbar:
+      widgets:
+        - recent
+    rightbar:
+      widgets:
+        - toc
+
+article:
+  style: tech
+  paragraph_indent: auto
+  # 配置文章页顶部横幅。
+  banner:
+    # 控制文章页横幅是否使用页面 cover 作为背景图；false 表示只显示纯色横幅。
+    # 可在文章 Front Matter 用 banner.background 覆盖此默认值。
+    background: true
+  listing:
+    pinned_layout: flat
+    card_layout: hero
+    cover_ratio: 2
+    excerpt_length: 128
+    show_tags: false
+  category_colors:
+    探索号: '#f44336'
+  show_reading_time: false
+  related_posts_limit: 0
+  footer:
+    license: '本文采用 [署名-非商业性使用-相同方式共享 4.0 国际](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议，转载请注明出处。</br><iframe src="https://cdn.dusays.com/drinks/index.html" style="overflow-x:hidden;overflow-y:hidden; border:0xp none #fff; min-height:240px; width:100%;" frameborder="0" scrolling="no"></iframe>'
+    share:
+      - qrcode
+      - weibo
+      - x
+      - telegram
+      - whatsapp
+      - email
+    show_tags: true
+
+appearance:
+  preset: card
+  color_scheme: auto
+  colors:
+    primary: 'hsl(192 98% 55%)'
+    accent: 'hsl(14 100% 57%)'
+    link: 'hsl(207 90% 54%)'
+  gradients:
+    primary_action: 'linear-gradient(to right, hsl(215, 95%, 64%), hsl(195, 95%, 60%), hsl(165, 95%, 56%), hsl(165, 95%, 56%), hsl(195 95% 60%), hsl(215, 95%, 64%))'
+    search_bar: 'linear-gradient(to right, #04f3ff, #08ffc6, #ddf730, #ffbd19, #ff1fe0, #c418ff, #3b5bff, #04f3ff)'
+  typography:
+    font_family:
+      body: 'system-ui, "Microsoft Yahei", "Segoe UI", Arial, sans-serif'
+      code: 'Menlo, Monaco, Consolas, system-ui, monospace, sans-serif'
+    font_size:
+      root: 16px
+      inline_code: 85%
+      code_block: 0.8125rem
+    content_align: left
+  shape:
+    corner: superellipse(1.25)
+    radius:
+      card_large: 24px
+      card: 16px
+      card_small: 12px
+      bar: 12px
+      image_large: 24px
+      image: 16px
+      image_small: 8px
+  code_block:
+    scrollbar_width: 14px
+    highlight_stylesheet: https://jsd.dusays.com/gh/highlightjs/cdn-release@11.9/build/styles/atom-one-dark.min.css
+
+search:
+  provider: local
+  local:
+    scope: all
+    include_content: true
+    cache_ttl_seconds: 86400
+
+comments:
+  provider: artalk
+  title: 快来参与讨论吧~
+  artalk:
+    server: https://artalk.dusays.com
+    css: https://artalk.dusays.com/dist/Artalk.css
+    js: https://artalk.dusays.com/dist/Artalk.js
+    site: 杜老师说
+    darkMode: auto
+    imageUploader:
+      api: https://7bu.top/api/v1/upload
+      token: 'Bearer 198|G3L9heu8LimK9YSaQzFwqGlfv6EhYTHVIOIcGzUX'
+      resp: data.links.url
+  # 右下角「近期评论」飘窗
+  dock:
+    enable: true
+    limit: 20
+    fetch_limit: 40
+    rows: 6
+    exclude_names:
+      - Teacher Du
+    exclude_user_ids:
+      - 3
+    avatar: https://g.dusays.com/avatar/{hash}?s=64&d=identicon
+    link_text: 去留言板
+    link_url: https://dusays.com/about/
+    comment_link_text: 去评论区
+
+tags:
+  note:
+    default_color: ''
+    border: true
+  checkbox:
+    interactive: false
+  quot:
+    default:
+      prefix: quot:quote-left
+      suffix: quot:quote-right
+    hashtag:
+      prefix: quot:hashtag
+      suffix: null
+    question:
+      prefix: quot:question
+      suffix: null
+  emoji:
+    default_source: qq
+    sources:
+      twemoji: https://jsd.dusays.com/gh/twitter/twemoji/assets/svg/{name}.svg
+      qq: https://jsd.dusays.com/gh/cdn-x/emoticons@3.1/qq/{name}.gif
+      aru: https://jsd.dusays.com/gh/cdn-x/emoticons@3.1/aru/{name}.gif
+      tieba: https://jsd.dusays.com/gh/cdn-x/emoticons@3.1/tieba/{name}.png
+      blobcat: https://jsd.dusays.com/gh/cdn-x/emoticons@3.1/blobcat/{name}.gif
+  icon:
+    default_color: accent
+  button:
+    default_color: theme
+  mark:
+    default_color: theme
+  hashtag:
+    default_color: null
+  gallery:
+    size: mix
+    aspect_ratio: square
+
+features:
+  image_optimization:
+    enabled: false
+  color_scheme_switch:
+    enabled: true
+  lazy_loading:
+    transition: fade
+    auto_aspect_ratio: true
+  lightbox:
+    enabled: true
+    selector: '.timenode p>img'
+  link_prefetch:
+    enabled: true
+  reveal:
+    enabled: true
+    duration: 800
+    interval: 200
+    distance: 8
+    blur: 4
+  card_hover:
+    # 控制是否启用鼠标跟随光照。
+    spotlight: false
+    # 控制是否启用 3D 倾斜。
+    tilt: false
+  heti:
+    enabled: false
+  math:
+    provider: null
+    katex: {}
+    mathjax: {}
+  diagrams:
+    provider: null
+    mermaid:
+      theme: neutral
+
+services:
+  # 配置访客身份头像使用的 Gravatar 服务（侧边栏与设置页共享）。
+  gravatar:
+    # 设置兼容 SHA-256 的头像镜像地址，包含 /avatar/ 路径；末尾斜杠可省略。
+    base_url: https://g.dusays.com/avatar/
+  site_info:
+    provider: null
+  rating:
+    provider: star_vote
+    star_vote:
+      endpoint: https://star-vote.xaox.cc/api/rating
+  vote:
+    provider: star_vote
+    star_vote:
+      endpoint: https://star-vote.xaox.cc/api/vote
+  contributors:
+    provider: github
+    github:
+      # 设置贡献者仓库映射；空数组表示不添加映射。
+      # source_prefix: 要移除的站点源文件前缀，空字符串匹配所有正文。
+      # repository_prefix: 要补上的仓库目录前缀，默认空字符串（仓库根目录）。
+      # 每项还需 repository: owner/repo；branch 默认为 main。
+      repositories:
+        - source_prefix: wiki/stellar/
+          repository: xaoxuu/hexo-theme-stellar-docs
+          branch: main
+  github_card:
+    provider: github_readme_stats
+    github_readme_stats:
+      endpoint: https://github-stats-extended.dusays.com
+  github:
+    api_url: https://api.github.com
+    raw_url: https://raw.githubusercontent.com
+    gist_url: https://gist.github.com
+
+fallbacks:
+  avatar: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg
+  link_card: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/link/8f277b4ee0ecd.svg
+  cover: https://jsd.dusays.com/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg
+
+canonical:
+  # 主域名。设为非 null 后，全站（首页/文章/归档/分类/标签/about/friends）
+  # 自动输出 <link rel="canonical">，消除 www/无尾斜杠/archives 旧路径等
+  # 重复 URL 对权重信号的分散。
+  host: dusays.com
+  allowed_hosts:
+    - localhost
+    - dusays.com
+    - www.dusays.com
+
+open_graph:
+  enabled: true
+  twitter_id: null
+
+structured_data:
+  # JSON-LD 的 sameAs：用于向搜索引擎声明实体归属，填充公开主页地址。
+  same_as:
+    - https://github.com/penndu
+    - https://gitea.dusays.com/penn
+    - https://chat.dusays.com
+
+# 配置移动端视口行为。
+viewport:
+  # 设置 viewport 基础参数；留空表示不输出 viewport meta。
+  content: width=device-width, initial-scale=1
+  # 控制是否附加 maximum-scale=1 与 user-scalable=no。
+  # 禁用缩放会违反 WCAG 2.1 SC 1.4.4（Resize Text），默认不再附加。
+  lock_zoom: false
+
+footer:
+  sitemap:
+    - title: 跳转
+      items:
+        - '[十年虫洞](https://www.foreverblog.cn/go.html)'
+        - ''
+        - ''
+        - '[异次元之旅](https://travel.moe/go.html?travel=on)'
+        - ''
+        - ''
+        - '[本站总访客数 <span id="busuanzi_site_uv"></span> 人](https://bsz.dusays.com/)'
+        - ''
+        - ''
+        - '[本站总访问量 <span id="busuanzi_site_pv"></span> 次](https://bsz.dusays.com/)'
+    - title: 声明
+      items:
+        - '<a href="https://dusays.com/7bu/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/7bu.svg" width="110" height="20"/></a>'
+        - '<a href="https://dusays.com/yinsi/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/yinsi.svg" width="110" height="20"/></a>'
+        - '<a href="https://dusays.com/mianze/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/mianze.svg" width="110" height="20"/></a>'
+        - '<a href="https://dusays.com/says/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/says.svg" width="110" height="20"/></a>'
+    - title: 备案
+      items:
+        - '<a href="https://icp.gov.moe/?keyword=20229624" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.3/meng.svg" width="135" height="20"/></a>'
+        - '<a href="https://beian.miit.gov.cn/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/icp.svg" width="138" height="20"/></a>'
+        - '<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=21080402111261" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/liao.svg" width="174" height="20"/></a>'
+        - '<a href="https://dusays.com/" target="_blank"><img src="https://jsd.dusays.com/npm/dusays@5.0.0/copyright.svg" width="198" height="20"/></a>'
+  content: | # 支持 Markdown 格式
+    本站由 [{author.name}](/) 使用 [{theme.name} {theme.version}]({theme.tree}) 主题创建。<script async src="https://jsd.dusays.com/npm/penndu@17.0.0/bsz.js"></script>
+    本博客所有文章除特别声明外，均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议，转载请注明出处。
+    </br>
+    [北州店子](https://numden.com/) | [obaby@mars](https://zhongxiaojie.com/) | [codeqihan的博客](https://www.codeqihan.com/) | [乙未博客](https://yvii.cn/) | [晓雨杂记](https://lihaoyu.cn/) | [龙鲲博客](https://lklog.cn/) | [joojenZhou个人网站](https://joojen.com/) | [雾非雾](https://www.941741.xyz/) | [xaoxuu](https://xaoxuu.com/) | [晚夜的个人博客](https://www.iczrx.cn/)
+
+# Artalk 评论链接安全跳转
+inject:
+  body_end: '<script src="/js/artalk-safego.js?v=1"></script>'
+  head_end: '<link rel="stylesheet" href="/css/custom.css">'

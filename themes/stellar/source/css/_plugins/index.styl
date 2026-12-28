@@ -1,0 +1,11 @@
+@import 'lazyload'
+@import 'aplayer'
+@import 'comment-dock'
+
+// 根据主题配置加载
+@import 'copycode'
+if hexo-config('features.math.provider') == 'katex'
+  @import 'katex'
+if hexo-config('features.card_hover.spotlight') || hexo-config('features.card_hover.tilt')
+  // 最后加载，组合并覆盖 link/grid 既有 hover transform
+  @import 'card-hover'
