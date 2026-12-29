@@ -8,13 +8,13 @@ leftbar:
     - recent
 rightbar:
   widgets:
-    - sffw
+    - jszc
     - qbtc
     - ltgc
     - mmtg
     - sjtp
     - wzxx
-cover: https://cdn.dusays.com/sffw-0.webp
+cover: https://cdn.dusays.com/jszc-0.webp
 ---
 
 ## 背景介绍

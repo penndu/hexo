@@ -10,7 +10,7 @@ leftbar:
 rightbar:
   widgets:
     - sjtp
-    - sffw
+    - jszc
     - qbtc
     - ltgc
     - mmtg

@@ -8,7 +8,7 @@ leftbar:
     - recent
 rightbar:
   widgets:
-    - sffw
+    - jszc
     - qbtc
     - ltgc
     - mmtg
